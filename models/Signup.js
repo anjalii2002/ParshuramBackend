@@ -1,0 +1,73 @@
+// import mongoose from 'mongoose';
+
+// const signupSchema = new mongoose.Schema({
+//   fullName: { type: String, required: true },
+//   fatherName: { type: String, required: true },
+//   motherName: { type: String, required: true },
+//   dob: { type: Date, required: true },
+//   age: { type: Number, required: true },
+//   gender: { type: String, required: true },
+//   maritalStatus: { type: String, required: true },
+//   spouseName: { type: String },
+//   mobile: { type: String, required: true },
+//   whatsapp: { type: String },
+//   email: { type: String, required: true },
+//   address: { type: String, required: true },
+//   country: { type: String, required: true },
+//   state: { type: String, required: true },
+//   district: { type: String, required: true },
+//   city: { type: String, required: true },
+//   tehsil: { type: String, required: true },
+//   educationLevel: { type: String, required: true },
+//   educationDetails: { type: String },
+//   employmentStatus: { type: String, required: true },
+//   familyMembers: { type: Number },
+//   idType: { type: String },
+//   idNumber: { type: String },
+//   referencePerson: { type: String },
+//   workArea: { type: String },
+//   otherOrg: { type: String },
+//   otherOrgName: { type: String },
+//   familyActive: { type: String },
+//   followRules: { type: String, required: true },
+//   purpose: { type: String, required: true },
+// }, { timestamps: true });
+
+// export default mongoose.model('Signup', signupSchema);
+
+import mongoose from 'mongoose';
+
+const signupSchema = new mongoose.Schema({
+  fullName: { type: String, required: true, trim: true },
+  fatherName: { type: String, required: true, trim: true },
+  motherName: { type: String, required: true, trim: true },
+  dob: { type: Date, required: true },
+  age: { type: Number, required: true, min: 0, max: 150 },
+  gender: { type: String, required: true, enum: ['पुरुष', 'महिला', 'अन्य'] },
+  maritalStatus: { type: String, required: true, enum: ['विवाहित', 'अविवाहित'] },
+  spouseName: { type: String, trim: true },
+  mobile: { type: String, required: true, match: /^\d{10}$/ },
+  whatsapp: { type: String, match: /^\d{10}$/ },
+  email: { type: String, required: true, match: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/ },
+  address: { type: String, required: true, trim: true },
+  country: { type: String, required: true, trim: true },
+  state: { type: String, required: true, trim: true },
+  district: { type: String, required: true, trim: true },
+  city: { type: String, required: true, trim: true },
+  tehsil: { type: String, required: true, trim: true },
+  educationLevel: { type: String, required: true, enum: ['हाईस्कूल', 'हायर सेकेंडरी', 'स्नातक', 'स्नातकोत्तर / अन्य'] },
+  educationDetails: { type: String, trim: true },
+  employmentStatus: { type: String, required: true, enum: ['सरकारी', 'निजी', 'स्वरोजगार', 'बेरोजगार'] },
+  familyMembers: { type: Number, min: 0 },
+  idType: { type: String, enum: ['आधार कार्ड', 'पैन कार्ड', ''] },
+  idNumber: { type: String, trim: true },
+  referencePerson: { type: String, trim: true },
+  workArea: { type: String, enum: ['सेवा', 'व्यवसाय', 'कृषि', 'कर्मकांड', ''] },
+  otherOrg: { type: String, enum: ['हाँ', 'नहीं', ''] },
+  otherOrgName: { type: String, trim: true },
+  familyActive: { type: String, enum: ['हाँ', 'नहीं', ''] },
+  followRules: { type: String, required: true, enum: ['हाँ', 'नहीं'] },
+  purpose: { type: String, required: true, trim: true },
+}, { timestamps: true });
+
+export default mongoose.model('Signup', signupSchema);
